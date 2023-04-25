@@ -29,7 +29,7 @@ CREATE TABLE Seller(
   PRIMARY KEY (sellerCode)
 );
 
-CREATE TABLE Seller(
+CREATE TABLE Sponsor(
   sponsorCode char(6),
   companyName varchar(20),
   PRIMARY KEY (sponsorCode)
