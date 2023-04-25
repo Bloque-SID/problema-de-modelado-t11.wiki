@@ -29,6 +29,19 @@ CREATE TABLE Seller(
   PRIMARY KEY (sellerCode)
 );
 
+CREATE TABLE Seller(
+  sponsorCode char(6),
+  companyName varchar(20),
+  PRIMARY KEY (sponsorCode)
+);
+
+CREATE TABLE Team(
+  teamCode char(6),
+  commissons decimal(6,2),
+  PRIMARY KEY (teamCode)
+);
+
+
 
 ```
 # Paso 2
