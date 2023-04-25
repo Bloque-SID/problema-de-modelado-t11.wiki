@@ -11,7 +11,24 @@ Imagen modelo conceptual:
 
 # Transformación del modelo ER a esquema relacional de la base de datos
 
-## Paso 1 - Refinar el diagrama 
+## Paso 0 - Refinar el diagrama 
 
 ![Modelo conceptual](https://github.com/Bloque-SID/problema-de-modelado-t11/blob/main/images/ConceptualModeling.drawio.png?raw=true)
 
+# Paso 1 - Creación entidades fuertes
+
+
+```sql
+CREATE TABLE Seller(
+  sellerCode char(6),
+  firstName varchar(20),
+  lastName varchar(20),
+  salary decimal(6,2),
+  singleComission decimal(6,2),
+  cellPhoneNumber varchar(15),
+  PRIMARY KEY (sellerCode)
+);
+
+
+```
+# Paso 2
