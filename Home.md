@@ -16,7 +16,7 @@ adecuada de la información del evento.
 Todos los datos los tienen registrados en documentos de Google docs compartidos, al igual 
 que hojas de Google sheets. Lo anterior no permite tener la información de la manera más 
 adecuada a la hora de consultar información; Al permitir que cualquier persona los edite, 
-se tiene el riego de modificaciones que no sea acorde con la realidad; Otra dificultad que 
+se tiene el riesgo de modificaciones que no sea acorde con la realidad; Otra dificultad que 
 se presenta, es de agregar información repetida por no facilitar la verificación, entre 
 otras dificultades.
 
