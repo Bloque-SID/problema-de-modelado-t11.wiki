@@ -5,43 +5,40 @@ El siguiente enlace lo llevará al modelo conceptual en diagramas.net:
 
 Imagen modelo conceptual:
 
-![Modelo conceptual sin transformar](https://github.com/Bloque-SID/problema-de-modelado-t11/blob/main/images/ConceptualModelingPrimero.png?raw=true)
+![Modelo conceptual sin transformar](https://github.com/Bloque-SID/problema-de-modelado-t11/blob/main/images/conceptualModeling/Modelo_Conceptual.png?raw=true)
 
 
 
-# Transformación del modelo ER a esquema relacional de la base de datos
+# **Transformación del modelo ER a esquema relacional de la base de datos**
 
-## Paso 0 - Refinar el diagrama 
+## **Paso 0** - *Refinar el diagrama* 
 
-![Modelo conceptual](https://github.com/Bloque-SID/problema-de-modelado-t11/blob/main/images/ConceptualModeling.drawio.png?raw=true)
+![Paso 0](https://github.com/Bloque-SID/problema-de-modelado-t11/blob/main/images/conceptualModeling/ConceptualModeling-Paso_0.drawio.png?raw=true)
 
-# Paso 1 - Creación entidades fuertes
+## **Paso 1** - *Definición entidades fuertes*
 
-
-```sql
-CREATE TABLE Seller(
-  sellerCode char(6),
-  firstName varchar(20),
-  lastName varchar(20),
-  salary decimal(6,2),
-  singleComission decimal(6,2),
-  cellPhoneNumber varchar(15),
-  PRIMARY KEY (sellerCode)
-);
-
-CREATE TABLE Sponsor(
-  sponsorCode char(6),
-  companyName varchar(20),
-  PRIMARY KEY (sponsorCode)
-);
-
-CREATE TABLE Team(
-  teamCode char(6),
-  commissons decimal(6,2),
-  PRIMARY KEY (teamCode)
-);
+![Paso 1](https://github.com/Bloque-SID/problema-de-modelado-t11/blob/main/images/conceptualModeling/ConceptualModeling-Paso_1.drawio.png?raw=true)
 
 
 
-```
-# Paso 2
+## **Paso 2** - *Definición entidades débiles*
+
+![Paso 2](https://github.com/Bloque-SID/problema-de-modelado-t11/blob/main/images/conceptualModeling/ConceptualModeling-Paso_2.drawio.png?raw=true)
+
+
+
+## **Paso 3** - *Transformación relaciones binarias 1..1*
+
+![Paso 3](https://github.com/Bloque-SID/problema-de-modelado-t11/blob/main/images/conceptualModeling/ConceptualModeling-Paso_3.drawio.png?raw=true)
+
+## **Paso 4** - *Transformación relaciones binarias 1..N*
+
+![Paso 4](https://github.com/Bloque-SID/problema-de-modelado-t11/blob/main/images/conceptualModeling/ConceptualModeling-Paso_4.drawio.png?raw=true)
+
+## **Paso 5** - *Transformación relaciones binarias N..N*
+
+![Paso 5](https://github.com/Bloque-SID/problema-de-modelado-t11/blob/main/images/conceptualModeling/ConceptualModeling-Paso_5.drawio.png?raw=true)
+
+## **Paso 6** - *Transformación relaciones enearias*
+
+![Paso 6](https://github.com/Bloque-SID/problema-de-modelado-t11/blob/main/images/conceptualModeling/ConceptualModeling-Paso_6.drawio.png?raw=true)
