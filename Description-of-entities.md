@@ -1,6 +1,15 @@
 # **Description of entities**
 
 ## ***Team***
+
+```sql
+CREATE TABLE Team(  
+  teamCode char(6),  
+  PRIMARY KEY (teamCode)  
+)
+;
+```
+
 Nombre: Team
 
 Definición: La entidad Equipo representa un equipo conformado por vendedores del evento.
@@ -18,6 +27,19 @@ Dominio: El atributo teamCode es de tipo char(6), lo que significa que puede con
 
 
 ## ***Seller***
+
+```sql
+CREATE TABLE Seller(  
+    sellerCode char(6),  
+    teamCode char(6),  
+    firstName varchar(20),  
+    lastName varchar(20),  
+    salary decimal(6,2),  
+    PRIMARY KEY (sellerCode),  
+    FOREIGN KEY (teamCode) REFERENCES Team(teamCode)  
+)
+;
+```
 
 Nombre: Seller
 
@@ -63,6 +85,16 @@ Dominio: El atributo salary es de tipo decimal(6,2), lo que significa que puede 
 
 ## ***Country***
 
+```sql
+CREATE TABLE Country(   
+    countryCode char(6),   
+    countryName varchar(15),   
+    PRIMARY KEY(countryCode)   
+)
+;
+```
+
+
 Nombre: País
 
 Definición: La entidad País representa un país en el mundo.
@@ -86,6 +118,15 @@ Dominio: El atributo countryName es de tipo varchar(15), lo que significa que pu
 
 ## ***Commission***
 
+```sql
+CREATE TABLE Commission(  
+    commissionCode char(6),  
+    CommissionPercentage decimal(4,3),  
+    PRIMARY KEY (commissionCode)  
+)
+;
+```
+
 Nombre: Commission
 
 Definición: La entidad Comisión representa una comisión en un sistema.
@@ -107,6 +148,19 @@ El atributo CommissionPercentage representa el porcentaje de comisión asignado 
 Dominio: El atributo CommissionPercentage es de tipo decimal(4,3), lo que significa que puede contener un número con hasta 4 dígitos, de los cuales 3 son decimales, y representa un porcentaje entre 0.000 y 1.000.
 
 ## ***Sponsor***
+
+```sql
+CREATE TABLE Sponsor(  
+    sponsorCode char(6),  
+    countryCode char(6),  
+    companyName varchar(20),  
+    PRIMARY KEY (sponsorCode),  
+	FOREIGN KEY (countryCode) REFERENCES Country(countryCode)  
+)
+;
+```
+
+
 
 Nombre: Sponsor
 
@@ -135,6 +189,20 @@ El atributo companyName representa el nombre de la compañía del patrocinador.
 Dominio: El atributo companyName es de tipo varchar(20), lo que significa que puede contener cualquier combinación de hasta 20 caracteres, incluyendo letras, números y caracteres especiales.
 
 ## ***Contact***
+
+```sql
+CREATE TABLE Contact(  
+    sponsorCode char(6),  
+    codeContact char(6),  
+    firstName varchar(20),  
+    lastName varchar(20),  
+    contactCellPhoneNumber varchar(20),  
+    emailAdress varchar(30),  
+    FOREIGN KEY (sponsorCode) REFERENCES Sponsor(sponsorCode),   
+    PRIMARY KEY (sponsorCode,codeContact)  
+)
+;
+```
 
 Nombre: Contact
 
@@ -182,6 +250,18 @@ Dominio: El atributo emailAdress es de tipo varchar(30), lo que significa que pu
 
 ## ***Service***
 
+```sql
+CREATE TABLE Service(  
+    serviceCode char(6),  
+    serviceName varchar(20),  
+    serviceDescription varchar(200),  
+    servicePrice decimal(6,2),  
+  
+    PRIMARY KEY (serviceCode)  
+)
+;
+```
+
 Nombre: Service
 
 Definición: La entidad Servicio representa un servicio ofrecido en el evento de charlas de negocios.
@@ -216,6 +296,16 @@ Dominio: El atributo servicePrice es de tipo decimal(6,2), lo que significa que 
 
 ## ***Package***
 
+
+```sql
+CREATE TABLE Package(  
+    packageCode char(6),  
+    packageName varchar(20),  
+    PRIMARY KEY (packageCode)  
+)
+;
+```
+
 Nombre: Package
 
 Definición: La entidad Paquete representa un paquete que incluye servicios para el evento de charlas de negocios.
@@ -238,6 +328,18 @@ Dominio: El atributo packageName es de tipo varchar(20), lo que significa que pu
 
 ## ***Package_Service***
 
+```sql
+CREATE TABLE Package_Service(   
+    packageCode char(6),   
+    serviceCode char(6),   
+    FOREIGN KEY (packageCode) REFERENCES Package(packageCode),   
+    FOREIGN KEY (serviceCode) REFERENCES Service(serviceCode),   
+    PRIMARY KEY (packageCode,serviceCode)   
+       
+)  
+;
+```
+
 Nombre: Package_Service
 
 Definición: Tabla que representa la relación muchos a muchos entre los paquetes y los servicios ofrecidos.
@@ -259,6 +361,26 @@ El atributo serviceCode representa el código identificador único asignado a un
 Dominio: El atributo serviceCode es de tipo char(6), lo que significa que puede contener cualquier combinación de hasta 6 caracteres, incluyendo letras, números y caracteres especiales.
 
 ## ***Contract***
+
+```sql
+CREATE TABLE Contract(  
+    contractCode char(6),  
+    teamCode char(6),  
+    sponsorCode char(6),  
+    commissionCode char(6),  
+    packageCode char(6),  
+      
+  
+    FOREIGN KEY (teamCode) REFERENCES Team(teamCode),  
+    FOREIGN KEY (sponsorCode) REFERENCES Sponsor(sponsorCode),  
+    FOREIGN KEY (commissionCode) REFERENCES Commission(commissionCode),  
+    FOREIGN KEY (packageCode) REFERENCES Package(packageCode),  
+  
+    PRIMARY KEY (contractCode,teamCode,sponsorCode)  
+      
+)
+;
+```
 
 Nombre: Contract
 
@@ -299,6 +421,21 @@ El atributo packageCode representa el código identificador único asignado a un
 Dominio: El atributo packageCode es de tipo char(6), lo que significa que puede contener cualquier combinación de hasta 6 caracteres, incluyendo letras, números y caracteres especiales.
 
 ## ***Record***
+
+```sql
+CREATE TABLE Record( 
+    recordCode char(6), 
+    sponsorCode char(6), 
+    teamCode char(6), 
+    dateSaleRecord date, 
+ 
+    FOREIGN KEY (teamCode) REFERENCES Team(teamCode), 
+    FOREIGN KEY (sponsorCode) REFERENCES Sponsor(sponsorCode), 
+    PRIMARY KEY (recordCode) 
+     
+)
+;
+```
 
 Nombre: Record
 
