@@ -111,3 +111,53 @@ Descripción de los atributos:
 
 - packageCode: (tipo de dato: char(6)) Identificador único del paquete en el sistema. Es la clave primaria de la tabla.
 - packageName: (tipo de dato: varchar(20)) Nombre del paquete que incluye servicios para el evento.
+
+## ***Package_Service***
+
+Nombre: Package_Service
+
+Definición: Tabla que representa la relación muchos a muchos entre los paquetes y los servicios ofrecidos.
+
+Dominio y tipo de entidad: Entidad débil.
+
+Descripción de los atributos:
+
+- packageCode: código de identificación del paquete al que se le asigna un servicio. Es de tipo char(6).
+- serviceCode: código de identificación del servicio que se asocia a un paquete. Es de tipo char(6).
+
+## ***Contract***
+
+Nombre: Contract
+
+Definición: Tabla que representa un contrato firmado entre un equipo deportivo, un patrocinador y una comisión por el uso de un paquete de servicios.
+
+Dominio y tipo de entidad: Entidad débil.
+
+Descripción de los atributos:
+
+- contractCode: código de identificación único del contrato (char(6)). Hace parte de la clave primaria del contrato.
+- teamCode: código de identificación del equipo de ventas involucrado en el contrato (char(6)).Es clave foránea Hace parte de la clave primaria del contrato del contrato.
+- sponsorCode: código de identificación del patrocinador involucrado en el contrato (char(6)).Es clave foránea Hace parte de la clave primaria del contrato del contrato.
+- commissionCode: código de identificación de la comisión involucrada en el contrato (char(6)).Es clave foránea Hace parte de la clave primaria del contrato del contrato.
+- packageCode: código de identificación del paquete de servicios involucrado en el contrato (char(6)).Es clave foránea Hace parte de la clave primaria del contrato del contrato.
+
+## ***Record***
+
+Nombre: Record
+
+Definición: Esta tabla representa los registros de ventas de los equipos de patrocinadores en una fecha específica.
+
+Dominio y tipo de entidad: Entidad fuerte.
+
+Descripción de cada atributo de la entidad:
+
+- recordCode: código de registro único para identificar cada registro de venta.
+sponsorCode: código único del patrocinador asociado con el registro de venta.
+- teamCode: código único del equipo asociado con el registro de venta.
+- dateSaleRecord: fecha de la venta registrada en el registro.
+
+
+
+
+
+
