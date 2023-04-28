@@ -9,7 +9,13 @@ Dominio y tipo de entidad: Entidad fuerte.
 
 Descripción de los atributos:
 
-- teamCode: (tipo de dato: char(6)) Identificador único del equipo en el sistema. Es la clave primaria de la tabla.
+*teamCode*
+
+El atributo teamCode representa el código identificador único asignado a un equipo. Este código se utiliza para distinguir y referirse a un equipo en el contexto de la base de datos.
+
+Dominio: El atributo teamCode es de tipo char(6), lo que significa que puede contener cualquier combinación de hasta 6 caracteres, incluyendo letras, números y caracteres especiales.
+
+
 
 ## ***Seller***
 
@@ -21,11 +27,39 @@ Dominio y tipo de entidad: Entidad fuerte.
 
 Descripción de los atributos:
 
-- sellerCode: (tipo de dato: char(6)) Identificador único del vendedor en el sistema. Es la clave primaria de la tabla.
-- teamCode: (tipo de dato: char(6)) Identificador del equipo asociado al vendedor. Es una clave foránea que referencia a la tabla Equipo.
-- firstName: (tipo de dato: varchar(20)) Nombre del vendedor.
-- lastName: (tipo de dato: varchar(20)) Apellido del vendedor.
-- salary: (tipo de dato: decimal(6,2)) Salario del vendedor, expresado con dos decimales.
+*sellerCode*
+
+
+El atributo sellerCode representa el código identificador único asignado a un vendedor. Este código se utiliza para distinguir y referirse a un vendedor en el contexto de la base de datos.
+
+Dominio: El atributo sellerCode es de tipo char(6), lo que significa que puede contener cualquier combinación de hasta 6 caracteres, incluyendo letras, números y caracteres especiales.
+
+*teamCode*
+
+
+
+El atributo teamCode representa el código identificador único asignado a un equipo al cual pertenece el vendedor. Este código se utiliza para distinguir y referirse a un equipo en el contexto de la base de datos.
+
+Dominio: El atributo teamCode es de tipo char(6), lo que significa que puede contener cualquier combinación de hasta 6 caracteres, incluyendo letras, números y caracteres especiales.
+
+*firstName*
+
+El atributo firstName representa el nombre de pila del vendedor.
+
+Dominio: El atributo firstName es de tipo varchar(20), lo que significa que puede contener cualquier combinación de hasta 20 caracteres, incluyendo letras, números y caracteres especiales.
+
+*lastName*
+
+El atributo lastName representa el apellido del vendedor.
+
+Dominio: El atributo lastName es de tipo varchar(20), lo que significa que puede contener cualquier combinación de hasta 20 caracteres, incluyendo letras, números y caracteres especiales.
+
+*salary*
+
+El atributo salary representa el salario del vendedor.
+
+Dominio: El atributo salary es de tipo decimal(6,2), lo que significa que puede contener un número con hasta 6 dígitos, de los cuales 2 son decimales.
+
 
 ## ***Country***
 
@@ -37,8 +71,18 @@ Dominio y tipo de entidad: Entidad fuerte.
 
 Descripción de los atributos:
 
-- countryCode: (tipo de dato: char(6)) Identificador único del país en el sistema. Es la clave primaria de la tabla.
-- countryName: (tipo de dato: varchar(15)) Nombre del país.
+*countryCode*
+
+El atributo countryCode representa el código identificador único asignado a un país. Este código se utiliza para distinguir y referirse a un país en el contexto de la base de datos.
+
+Dominio: El atributo countryCode es de tipo char(6), lo que significa que puede contener cualquier combinación de hasta 6 caracteres, incluyendo letras, números y caracteres especiales.
+
+*countryName*
+
+El atributo countryName representa el nombre del país.
+
+Dominio: El atributo countryName es de tipo varchar(15), lo que significa que puede contener cualquier combinación de hasta 15 caracteres, incluyendo letras, números y caracteres especiales
+
 
 ## ***Commission***
 
@@ -50,8 +94,17 @@ Dominio y tipo de entidad: Entidad fuerte.
 
 Descripción de los atributos:
 
-- commissionCode: (tipo de dato: char(6)) Identificador único de la comisión en el sistema. Es la clave primaria de la tabla.
-- commissionPercentage: (tipo de dato: decimal(4,3)) Porcentaje de la comisión, expresado con tres decimales.
+*commissionCode*
+
+El atributo commissionCode representa el código identificador único asignado a una comisión. Este código se utiliza para distinguir y referirse a una comisión en el contexto de la base de datos.
+
+Dominio: El atributo commissionCode es de tipo char(6), lo que significa que puede contener cualquier combinación de hasta 6 caracteres, incluyendo letras, números y caracteres especiales.
+
+*CommissionPercentage*
+
+El atributo CommissionPercentage representa el porcentaje de comisión asignado a una venta. Este porcentaje se utiliza para calcular la comisión que un vendedor recibe por la venta.
+
+Dominio: El atributo CommissionPercentage es de tipo decimal(4,3), lo que significa que puede contener un número con hasta 4 dígitos, de los cuales 3 son decimales, y representa un porcentaje entre 0.000 y 1.000.
 
 ## ***Sponsor***
 
@@ -63,9 +116,23 @@ Dominio y tipo de entidad: Entidad fuerte.
 
 Descripción de los atributos:
 
-- sponsorCode: (tipo de dato: char(6)) Identificador único del patrocinador en el sistema. Es la clave primaria de la tabla.
-- countryCode: (tipo de dato: char(6)) Identificador del país donde está ubicada la empresa patrocinadora. Es una clave foránea que referencia a la tabla País.
-- companyName: (tipo de dato: varchar(20)) Nombre de la empresa patrocinadora.
+*sponsorCode*
+
+El atributo sponsorCode representa el código identificador único asignado a un patrocinador. Este código se utiliza para distinguir y referirse a un patrocinador en el contexto de la base de datos.
+
+Dominio: El atributo sponsorCode es de tipo char(6), lo que significa que puede contener cualquier combinación de hasta 6 caracteres, incluyendo letras, números y caracteres especiales.
+
+*countryCode*
+
+El atributo countryCode representa el código identificador único asignado a un país al cual pertenece el patrocinador. Este código se utiliza para distinguir y referirse a un país en el contexto de la base de datos.
+
+Dominio: El atributo countryCode es de tipo char(6), lo que significa que puede contener cualquier combinación de hasta 6 caracteres, incluyendo letras, números y caracteres especiales.
+
+*companyName*
+
+El atributo companyName representa el nombre de la compañía del patrocinador.
+
+Dominio: El atributo companyName es de tipo varchar(20), lo que significa que puede contener cualquier combinación de hasta 20 caracteres, incluyendo letras, números y caracteres especiales.
 
 ## ***Contact***
 
@@ -77,12 +144,41 @@ Dominio y tipo de entidad: Entidad débil.
 
 Descripción de los atributos:
 
-- sponsorCode: (tipo de dato: char(6)) Identificador único del patrocinador en el sistema. Es una clave foránea que referencia a la tabla Patrocinador.
-- codeContact: (tipo de dato: char(6)) Identificador único del contacto en el sistema. Es la clave primaria de la tabla, junto con el -- - identificador del patrocinador.
-- firstName: (tipo de dato: varchar(20)) Nombre del contacto.
-- lastName: (tipo de dato: varchar(20)) Apellido del contacto.
-- contactCellPhoneNumber: (tipo de dato: varchar(20)) Número de teléfono celular del contacto.
--emailAdress: (tipo de dato: varchar(30)) Dirección de correo electrónico del contacto.
+*sponsorCode*
+
+El atributo sponsorCode representa el código identificador único asignado a un patrocinador al cual pertenece un contacto. Este código se utiliza para distinguir y referirse a un patrocinador en el contexto de la base de datos.
+
+Dominio: El atributo sponsorCode es de tipo char(6), lo que significa que puede contener cualquier combinación de hasta 6 caracteres, incluyendo letras, números y caracteres especiales.
+
+*codeContact*
+
+El atributo codeContact representa el código identificador único asignado a un contacto. Este código se utiliza para distinguir y referirse a un contacto en el contexto de la base de datos.
+
+Dominio: El atributo codeContact es de tipo char(6), lo que significa que puede contener cualquier combinación de hasta 6 caracteres, incluyendo letras, números y caracteres especiales.
+
+*firstName*
+
+El atributo firstName representa el nombre del contacto.
+
+Dominio: El atributo firstName es de tipo varchar(20), lo que significa que puede contener cualquier combinación de hasta 20 caracteres, incluyendo letras, números y caracteres especiales.
+
+*lastName*
+
+El atributo lastName representa el apellido del contacto.
+
+Dominio: El atributo lastName es de tipo varchar(20), lo que significa que puede contener cualquier combinación de hasta 20 caracteres, incluyendo letras, números y caracteres especiales.
+
+*contactCellPhoneNumber*
+
+El atributo contactCellPhoneNumber representa el número de teléfono celular del contacto.
+
+Dominio: El atributo contactCellPhoneNumber es de tipo varchar(20), lo que significa que puede contener cualquier combinación de hasta 20 caracteres, incluyendo números y caracteres especiales.
+
+*emailAdress*
+
+El atributo emailAdress representa la dirección de correo electrónico del contacto.
+
+Dominio: El atributo emailAdress es de tipo varchar(30), lo que significa que puede contener cualquier combinación de hasta 30 caracteres, incluyendo letras, números y caracteres especiales.
 
 ## ***Service***
 
@@ -94,10 +190,29 @@ Dominio y tipo de entidad: Entidad fuerte.
 
 Descripción de los atributos:
 
-- serviceCode: (tipo de dato: char(6)) Identificador único del servicio en el sistema. Es la clave primaria de la tabla.
-- serviceName: (tipo de dato: varchar(20)) Nombre del servicio ofrecido.
-- serviceDescription: (tipo de dato: varchar(200)) Descripción detallada del servicio ofrecido.
-- servicePrice: (tipo de dato: decimal(6,2)) Precio del servicio ofrecido.
+*serviceCode*
+
+El atributo serviceCode representa el código identificador único asignado a un servicio. Este código se utiliza para distinguir y referirse a un servicio en el contexto de la base de datos.
+
+Dominio: El atributo serviceCode es de tipo char(6), lo que significa que puede contener cualquier combinación de hasta 6 caracteres, incluyendo letras, números y caracteres especiales.
+
+*serviceName*
+
+El atributo serviceName representa el nombre del servicio.
+
+Dominio: El atributo serviceName es de tipo varchar(20), lo que significa que puede contener cualquier combinación de hasta 20 caracteres, incluyendo letras, números y caracteres especiales.
+
+*serviceDescription*
+
+El atributo serviceDescription representa la descripción del servicio.
+
+Dominio: El atributo serviceDescription es de tipo varchar(200), lo que significa que puede contener cualquier combinación de hasta 200 caracteres, incluyendo letras, números y caracteres especiales.
+
+*servicePrice*
+
+El atributo servicePrice representa el precio del servicio.
+
+Dominio: El atributo servicePrice es de tipo decimal(6,2), lo que significa que puede contener un número decimal con un máximo de 6 dígitos en total, incluyendo 2 dígitos después del punto decimal. Por ejemplo, el precio máximo que se puede almacenar es de 9999.99.
 
 ## ***Package***
 
