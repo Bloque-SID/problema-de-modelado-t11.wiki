@@ -109,5 +109,5 @@ Dominio y tipo de entidad: Entidad principal.
 
 Descripción de los atributos:
 
-packageCode: (tipo de dato: char(6)) Identificador único del paquete en el sistema. Es la clave primaria de la tabla.
-packageName: (tipo de dato: varchar(20)) Nombre del paquete que incluye servicios para el evento.
+- packageCode: (tipo de dato: char(6)) Identificador único del paquete en el sistema. Es la clave primaria de la tabla.
+- packageName: (tipo de dato: varchar(20)) Nombre del paquete que incluye servicios para el evento.
