@@ -224,8 +224,17 @@ Dominio y tipo de entidad: Entidad principal.
 
 Descripción de los atributos:
 
-- packageCode: (tipo de dato: char(6)) Identificador único del paquete en el sistema. Es la clave primaria de la tabla.
-- packageName: (tipo de dato: varchar(20)) Nombre del paquete que incluye servicios para el evento.
+*packageCode*
+
+El atributo packageCode representa el código identificador único asignado a un paquete.
+
+Dominio: El atributo packageCode es de tipo char(6), lo que significa que puede contener cualquier combinación de hasta 6 caracteres, incluyendo letras, números y caracteres especiales.
+
+*packageName*
+
+El atributo packageName representa el nombre del paquete.
+
+Dominio: El atributo packageName es de tipo varchar(20), lo que significa que puede contener cualquier combinación de hasta 20 caracteres, incluyendo letras, números y caracteres especiales
 
 ## ***Package_Service***
 
@@ -237,8 +246,17 @@ Dominio y tipo de entidad: Entidad débil.
 
 Descripción de los atributos:
 
-- packageCode: código de identificación del paquete al que se le asigna un servicio. Es de tipo char(6).
-- serviceCode: código de identificación del servicio que se asocia a un paquete. Es de tipo char(6).
+*packageCode*
+
+El atributo packageCode representa el código identificador único asignado a un paquete.
+
+Dominio: El atributo packageCode es de tipo char(6), lo que significa que puede contener cualquier combinación de hasta 6 caracteres, incluyendo letras, números y caracteres especiales.
+
+*serviceCode*
+
+El atributo serviceCode representa el código identificador único asignado a un servicio incluido en un paquete.
+
+Dominio: El atributo serviceCode es de tipo char(6), lo que significa que puede contener cualquier combinación de hasta 6 caracteres, incluyendo letras, números y caracteres especiales.
 
 ## ***Contract***
 
@@ -250,11 +268,35 @@ Dominio y tipo de entidad: Entidad débil.
 
 Descripción de los atributos:
 
-- contractCode: código de identificación único del contrato (char(6)). Hace parte de la clave primaria del contrato.
-- teamCode: código de identificación del equipo de ventas involucrado en el contrato (char(6)).Es clave foránea Hace parte de la clave primaria del contrato del contrato.
-- sponsorCode: código de identificación del patrocinador involucrado en el contrato (char(6)).Es clave foránea Hace parte de la clave primaria del contrato del contrato.
-- commissionCode: código de identificación de la comisión involucrada en el contrato (char(6)).Es clave foránea Hace parte de la clave primaria del contrato del contrato.
-- packageCode: código de identificación del paquete de servicios involucrado en el contrato (char(6)).Es clave foránea Hace parte de la clave primaria del contrato del contrato.
+*contractCode*
+
+El atributo contractCode representa el código identificador único asignado a un contrato.
+
+Dominio: El atributo contractCode es de tipo char(6), lo que significa que puede contener cualquier combinación de hasta 6 caracteres, incluyendo letras, números y caracteres especiales.
+
+*teamCode*
+
+El atributo teamCode representa el código identificador único asignado a un equipo que participa en el contrato.
+
+Dominio: El atributo teamCode es de tipo char(6), lo que significa que puede contener cualquier combinación de hasta 6 caracteres, incluyendo letras, números y caracteres especiales.
+
+*sponsorCode*
+
+El atributo sponsorCode representa el código identificador único asignado a un patrocinador involucrado en el contrato.
+
+Dominio: El atributo sponsorCode es de tipo char(6), lo que significa que puede contener cualquier combinación de hasta 6 caracteres, incluyendo letras, números y caracteres especiales.
+
+*commissionCode*
+
+El atributo commissionCode representa el código identificador único asignado a una comisión aplicada al contrato.
+
+Dominio: El atributo commissionCode es de tipo char(6), lo que significa que puede contener cualquier combinación de hasta 6 caracteres, incluyendo letras, números y caracteres especiales.
+
+*packageCode*
+
+El atributo packageCode representa el código identificador único asignado a un paquete de servicios incluido en el contrato.
+
+Dominio: El atributo packageCode es de tipo char(6), lo que significa que puede contener cualquier combinación de hasta 6 caracteres, incluyendo letras, números y caracteres especiales.
 
 ## ***Record***
 
@@ -266,10 +308,29 @@ Dominio y tipo de entidad: Entidad fuerte.
 
 Descripción de cada atributo de la entidad:
 
-- recordCode: código de registro único para identificar cada registro de venta.
-sponsorCode: código único del patrocinador asociado con el registro de venta.
-- teamCode: código único del equipo asociado con el registro de venta.
-- dateSaleRecord: fecha de la venta registrada en el registro.
+*recordCode*
+
+El atributo recordCode representa el código identificador único asignado a un registro de venta.
+
+Dominio: El atributo recordCode es de tipo char(6), lo que significa que puede contener cualquier combinación de hasta 6 caracteres, incluyendo letras, números y caracteres especiales.
+
+*sponsorCode*
+
+El atributo sponsorCode representa el código identificador único asignado a un patrocinador que ha realizado una venta.
+
+Dominio: El atributo sponsorCode es de tipo char(6), lo que significa que puede contener cualquier combinación de hasta 6 caracteres, incluyendo letras, números y caracteres especiales.
+
+*teamCode*
+
+El atributo teamCode representa el código identificador único asignado a un equipo que ha realizado una venta.
+
+Dominio: El atributo teamCode es de tipo char(6), lo que significa que puede contener cualquier combinación de hasta 6 caracteres, incluyendo letras, números y caracteres especiales.
+
+*dateSaleRecord*
+
+El atributo dateSaleRecord representa la fecha en la que se ha registrado la venta.
+
+Dominio: El atributo dateSaleRecord es de tipo date, lo que significa que puede contener cualquier fecha válida en formato AAAA-MM-DD
 
 
 
